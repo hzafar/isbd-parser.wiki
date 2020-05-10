@@ -38,7 +38,7 @@ listOf(
 
 ## Parsing ambiguous strings
 
-Titles which contain periods _within_ the string (not as ending punctuation) can be ambiguous to parse, as periods are also used by the ISBD grammar to structure title information. For example, given the following title statement:
+Titles which contain periods _within_ the string (not as ending punctuation) can be ambiguous to parse, as periods are also used by the ISBD grammar to structure title information. For example, consider the following string:
 
 ```
 Trio for violin, cello, and piano, in D minor, op. 11 (posth.) 
@@ -46,7 +46,7 @@ Fanny Mendelssohn. Tarantella, op. 6 / Saint-Saens. Paganiniana Arr.
 [by] Elayakim Taussig [sound recording].
 ```
 
-It's probably impossible to disambiguate which occurrences of ". " are part of the title data (such as in "op. 11"), and which are being used to separate individual title statements. The `parse` method will return the first full parse it finds, but this may not be correct in the presence of periods, so there are two other parse methods provided for such cases: `parseHeuristically` and `parseAll`. The first, `parseHeuristically` will attempt all possible interpretations of the periods in the title and return the one that is likely to be the best parse. Currently, the heuristics are extremely simplistic, and it is a goal of future releases to improve them. The `parseAll` method returns all possible parses that can be done on the given string.
+It's probably impossible to disambiguate which occurrences of ". " are part of the title data (such as in "op. 11"), and which are being used to separate individual title statements. The `parse` method will return the first full parse it finds, but this may not be correct in the presence of periods, so there are two other parse methods provided for such cases: `parseHeuristically` and `parseAll`. The first, `parseHeuristically`, considers multiple possible interpretations of the periods in the title and returns the first one it finds that passes a "good parse" heuristic. Currently, the heuristics are extremely simplistic, and it is a goal of future releases to improve them. The `parseAll` method returns all possible successful parses of the given string.
 
 To illustrate:
 
