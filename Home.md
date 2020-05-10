@@ -42,7 +42,7 @@ Titles which contain periods _within_ the string (not as ending punctuation) can
 
 ```
 Trio for violin, cello, and piano, in D minor, op. 11 (posth.) 
-Fanny Mendelssohn. Tarantella, op. 6 / Saint-Saens. Paganiniana Arr. 
+Fanny Mendelssohn. Tarantella, op. 6 / Saint-Saens. Paganiniana / Arr. 
 [by] Elayakim Taussig [sound recording].
 ```
 
