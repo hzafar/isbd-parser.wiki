@@ -2,7 +2,7 @@
 
 ## Installation
 
-See the [README](https://github.com/hzafar/isbd-parser/blob/master/README.md) for installation instructions.
+See the [README](https://github.com/hzafar/isbd-parser/blob/master/README.md) for installation instructions for Maven and Gradle.
 
 ## Basic parsing
 
