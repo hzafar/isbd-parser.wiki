@@ -13,21 +13,19 @@ val t = TitleStatementParser()
 t.parse(title)
 ```
 
-The input is an ISBD-punctuated string, and the output is a list of title statements contained within the string. For example, if the input were the string, `Die Klaviersonaten [sound recording] ; Tänze = The piano sonatas ; Dances : complete recording / Franz Schubert.`, the result would be the following:
+The input is an ISBD-punctuated string, and the output is a list of title statements contained within the string. For example, if the input were the string, `Die Klaviersonaten [sound recording] = The piano sonatas ; Tänze = Dances : complete recording / Franz Schubert.`, the result would be the following:
 
 ```
 listOf(
     TitleStatement(
         titles = listOf(
             Title(
-                titleProper = TitleProper("Die Klaviersonaten [sound recording]")
-            ),
-            Title(
-                titleProper = TitleProper("Tänze"),
+                titleProper = TitleProper("Die Klaviersonaten [sound recording]"),
                 parallelTitles = listOf(ParallelTitle("The piano sonatas"))
             ),
             Title(
-                titleProper = TitleProper("Dances"),
+                titleProper = TitleProper("Tänze"),
+                parallelTitles = listOf(ParallelTitle("Dances")),
                 otherInfo = listOf(OtherInfo("complete recording"))
             )
         ),
@@ -41,7 +39,7 @@ listOf(
 Titles which contain periods _within_ the string (not as ending punctuation) can be ambiguous to parse, as periods are also used by the ISBD grammar to structure title information. For example, consider the following string:
 
 ```
-Trio for violin, cello, and piano, in D minor, op. 11 (posth.) 
+Trio for violin, cello, and piano, in D minor, op. 11 (posth.) / 
 Fanny Mendelssohn. Tarantella, op. 6 / Saint-Saens. Paganiniana / Arr. 
 [by] Elayakim Taussig [sound recording].
 ```
